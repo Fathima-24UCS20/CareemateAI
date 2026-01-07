@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container narrow">
+  <h2>Your Dashboard</h2>
+  <p class="muted">Recent analyses</p>
+  {% if analyses %}
+    <ul class="card-list">
+      {% for a in analyses %}
+        <li class="card">
+          <div><strong>{{ a.uploaded_filename }}</strong> <span class="muted">— {{ a.created_at.strftime('%Y-%m-%d %H:%M') }}</span></div>
+          <div style="margin-top:8px">
+            <a class="btn small" href="{{ url_for('view_analysis', id=a.id) }}">View</a>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <div class="card muted">No analyses yet. Upload a resume to get started.</div>
+  {% endif %}
+</div>
+{% endblock %}

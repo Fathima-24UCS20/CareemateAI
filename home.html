@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<header class="hero">
+  <div class="container">
+    <h1 class="logo">CareerMate <span class="accent">AI</span></h1>
+    <p class="tagline">Your AI Career Navigator — Resume checks, career paths & mentor guidance</p>
+    <div class="cta-row">
+      {% if current_user.is_authenticated %}
+        <a href="{{ url_for('resume_page') }}" class="btn primary">Try Resume Checker</a>
+        <a href="{{ url_for('career_path_page') }}" class="btn ghost">Career Path Finder</a>
+        <a href="{{ url_for('mentor_page') }}" class="btn ghost">AI Mentor</a>
+      {% else %}
+        <a href="{{ url_for('signup') }}" class="btn primary">Create account</a>
+        <a href="{{ url_for('login') }}" class="btn ghost">Login</a>
+      {% endif %}
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <section class="features">
+    <article class="card">
+      <h3>AI Resume Checker</h3>
+      <p>Upload your resume and get a chat-style analysis with suggestions and recommended next steps.</p>
+      <a href="{{ url_for('resume_page') }}" class="btn small">Analyze Resume</a>
+    </article>
+    <article class="card">
+      <h3>Career Path Finder</h3>
+      <p>Basic recommendations based on detected skills — a starting roadmap for next steps.</p>
+      <a href="{{ url_for('career_path_page') }}" class="btn small">Explore</a>
+    </article>
+    <article class="card">
+      <h3>AI Mentor</h3>
+      <p>Chat with the mentor bot for resume tips, interview prep and career suggestions.</p>
+      <a href="{{ url_for('mentor_page') }}" class="btn small">Chat</a>
+    </article>
+  </section>
+</div>
+{% endblock %}

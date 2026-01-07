@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container narrow">
+  <a class="back" href="{{ url_for('dashboard') }}">&larr; Dashboard</a>
+  <h1>AI Mentor</h1>
+
+  <div id="mentor-chat" class="chat-window card">
+    <div class="chat-row bot"><div class="bubble">Hello! I'm CareerMate Mentor — ask me about resumes, interviews or learning paths.</div></div>
+  </div>
+
+  <form id="mentor-form" class="chat-input" onsubmit="return sendMentor();">
+    <input id="mentor-input" placeholder="Ask a question..." required autocomplete="off">
+    <button class="btn primary" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+async function sendMentor(){
+  const inp = document.getElementById('mentor-input');
+  const text = inp.value.trim();
+  if(!text) return false;
+  // show user message
+  const chat = document.getElementById('mentor-chat');
+  const userRow = document.createElement('div'); userRow.className='chat-row user';
+  const b = document.createElement('div'); b.className='bubble'; b.textContent=text; userRow.appendChild(b);
+  chat.appendChild(userRow);
+  inp.value='';
+
+  // call API
+  const res = await fetch('{{ url_for("mentor_api") }}', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({message:text})
+  });
+  const data = await res.json();
+  const botRow = document.createElement('div'); botRow.className='chat-row bot';
+  const bb = document.createElement('div'); bb.className='bubble'; bb.textContent=data.reply;
+  botRow.appendChild(bb); chat.appendChild(botRow);
+  chat.scrollTop = chat.scrollHeight;
+  return false;
+}
+</script>
+{% endblock %}

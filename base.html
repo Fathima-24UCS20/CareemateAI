@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>CareerMate AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <nav class="nav">
+    <div class="container nav-row">
+      <div class="brand"><a href="{{ url_for('home') }}">CareerMate <span class="accent">AI</span></a></div>
+      <div class="nav-tools">
+        {% if current_user.is_authenticated %}
+          <a class="nav-link" href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a class="nav-link" href="{{ url_for('resume_page') }}">Analyze</a>
+          <a class="nav-link" href="{{ url_for('career_path_page') }}">Career</a>
+          <a class="nav-link" href="{{ url_for('mentor_page') }}">Mentor</a>
+          <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+          <a class="nav-link" href="{{ url_for('login') }}">Login</a>
+          <a class="nav-link" href="{{ url_for('signup') }}">Sign up</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="container flash-area">
+          {% for cat,msg in messages %}
+            <div class="flash {{ cat }}">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="footer">
+    <div class="container center muted">© CareerMate AI</div>
+  </footer>
+
+  <script>
+    // global helper to show loader (if needed)
+    function showLoader(show=true){
+      let el = document.getElementById('global-loader');
+      if(!el) return;
+      el.style.display = show ? 'flex' : 'none';
+    }
+  </script>
+</body>
+</html>

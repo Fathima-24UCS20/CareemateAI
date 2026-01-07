@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Analysis Result — CareerMate AI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container narrow">
+    <a class="back" href="{{ url_for('resume_page') }}">&larr; Analyze another</a>
+    <h1>Resume Analysis Result</h1>
+
+    {% if skills %}
+      <h3>Extracted Skills & Info</h3>
+      <div class="tags">
+        {% for s in skills %}
+          <span class="tag">{{ s }}</span>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="muted">No skills detected. Try uploading a PDF or richer resume.</p>
+    {% endif %}
+
+    <section class="insights">
+      <h3>Quick Suggestions</h3>
+      <ul>
+        <li>Highlight technical skills near top of resume</li>
+        <li>Use bullet points for achievements</li>
+        <li>Add certifications for specialized roles</li>
+      </ul>
+    </section>
+  </div>
+</body>
+</html>

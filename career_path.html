@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container narrow">
+  <a class="back" href="{{ url_for('dashboard') }}">&larr; Dashboard</a>
+  <h1>Career Path Suggestions</h1>
+  <p class="muted">Based on your last uploaded resume.</p>
+
+  <div class="card">
+    <h3>Suggested roles</h3>
+    <ul>
+      {% for s in suggested %}
+        <li>{{ s }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+{% endblock %}

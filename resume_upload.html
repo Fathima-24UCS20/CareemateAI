@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="global-loader" style="display:none;position:fixed;inset:0;align-items:center;justify-content:center;z-index:9999">
+  <div class="loader"></div>
+</div>
+
+<div class="container narrow">
+  <a class="back" href="{{ url_for('home') }}">&larr; Home</a>
+  <h1>Upload Resume</h1>
+  <form id="upload-form" action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" class="card">
+    <label class="file-drop">
+      <input type="file" name="resume" id="resume" accept=".pdf,.txt,.docx" required>
+      <div><strong id="flabel">Drop a file or click to browse</strong></div>
+    </label>
+    <div style="margin-top:12px">
+      <button class="btn primary" type="submit">Analyze Resume</button>
+    </div>
+  </form>
+</div>
+
+<script>
+const frm = document.getElementById('upload-form');
+frm.addEventListener('submit', e=>{
+  showLoader(true);
+});
+const input = document.getElementById('resume');
+input.addEventListener('change', () => {
+  if(input.files.length) document.getElementById('flabel').innerText = input.files[0].name;
+});
+</script>
+{% endblock %}

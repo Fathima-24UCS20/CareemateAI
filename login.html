@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container narrow">
+  <h1>Login</h1>
+  <form method="post" class="card">
+    <label>Email <input name="email" type="email" required></label><br><br>
+    <label>Password <input name="password" type="password" required></label><br><br>
+    <div style="margin-top:12px">
+      <button class="btn primary" type="submit">Login</button>
+      <a href="{{ url_for('signup') }}" class="btn ghost">Sign up</a>
+    </div>
+  </form>
+</div>
+{% endblock %}
